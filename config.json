@@ -1,0 +1,47 @@
+{
+  "watch_directory": "./watched",
+  "destination_directory": "./organized",
+  "log_file": "./logs/organizer.log",
+  "state_file": "./state/organizer_state.json",
+  "poll_interval_seconds": 1,
+  "duplicate_directory": "duplicates",
+  "content_scan_bytes": 4096,
+  "rules": [
+    {
+      "name": "Images by month",
+      "condition": {
+        "extensions": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".gif"
+        ]
+      },
+      "destination": "images/{year}-{month}"
+    },
+    {
+      "name": "Large files",
+      "condition": {
+        "min_size_mb": 100
+      },
+      "destination": "large_files"
+    },
+    {
+      "name": "Invoices by content keyword",
+      "condition": {
+        "contains_keywords": [
+          "invoice",
+          "receipt"
+        ]
+      },
+      "destination": "finance"
+    },
+    {
+      "name": "Default by extension",
+      "condition": {
+        "any": true
+      },
+      "destination": "misc/{extension}"
+    }
+  ]
+}
